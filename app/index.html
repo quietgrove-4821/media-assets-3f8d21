@@ -1,0 +1,1888 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0f0c">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="مسلسلات وأفلام بترجمة عربية — نزّل الحلقات وشغّلها من غير نت.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<title>مسلسلات وأفلام</title>
+<style>
+:root{
+  --bg:#0a0f0c;
+  --surface:#111814;
+  --surface2:#161f19;
+  --line:rgba(255,255,255,.07);
+  --line2:rgba(255,255,255,.13);
+  --ink:#e9f2ec;
+  --muted:#93a89b;
+  --accent:#3ddc84;
+  --accent-ink:#05130b;
+  --danger:#ff8080;
+  --r-lg:18px; --r-md:14px; --r-sm:11px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Helvetica Neue",Arial,sans-serif;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  position:sticky; top:0; z-index:20; backdrop-filter:blur(12px);
+  background:linear-gradient(180deg,rgba(10,15,12,.97),rgba(10,15,12,.88));
+  border-bottom:1px solid var(--line);
+  padding:calc(12px + env(safe-area-inset-top)) var(--s4) var(--s3);
+}
+.hrow{display:flex;align-items:center;gap:var(--s3)}
+.logo{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:block}
+h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.1px}
+.sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+main{padding:var(--s4) var(--s3) 0;max-width:640px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+.pickbar{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s4);padding:0 var(--s1)}
+.libhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);padding:0 var(--s1);margin:var(--s1) 0 var(--s4)}
+.libttl{font-size:15px;font-weight:800}
+.libmeta{font-size:11px;color:var(--muted);font-weight:700}
+#seriesCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s2)}
+.tile{display:flex;flex-direction:column;gap:7px;width:100%;padding:0;background:none;border:none;
+  color:inherit;font:inherit;text-align:right;cursor:pointer}
+.poster{position:relative;width:100%;aspect-ratio:1/1;border-radius:var(--r-md);overflow:hidden;
+  border:1px solid var(--line2);transition:border-color .15s;
+  background:radial-gradient(120% 90% at 70% 12%,rgba(61,220,132,.20) 0%,rgba(61,220,132,0) 62%),linear-gradient(155deg,#1b3324 0%,#0b1210 78%)}
+.poster.alt{background:radial-gradient(120% 90% at 70% 12%,rgba(96,170,255,.16) 0%,rgba(96,170,255,0) 62%),linear-gradient(155deg,#1a2a35 0%,#0a1013 78%)}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.22)}
+.ph svg{width:30px;height:30px}
+.tile:active .poster,.tile:focus-visible .poster{border-color:rgba(61,220,132,.55)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.pbadge{position:absolute;top:5px;left:5px;display:inline-flex;align-items:center;gap:2px;font-size:9.5px;
+  font-weight:800;color:#06140b;background:var(--accent);border-radius:999px;padding:2px 5px;line-height:1.35}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.5)}
+.pbar i{display:block;height:100%;background:var(--accent)}
+.tname{font-size:12px;font-weight:700;line-height:1.38;unicode-bidi:plaintext;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-bottom:-4px;padding:0 var(--s2) 0 4px;
+  background:none;border:none;color:var(--accent);font-size:12.5px;font-weight:800;cursor:pointer}
+.back svg{width:17px;height:17px}
+.shead{padding:0 var(--s1);margin:0 0 var(--s2)}
+.shead h2{font-size:18px;font-weight:800;margin:0;line-height:1.3;unicode-bidi:plaintext}
+.smeta{font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:700}
+.tipcard{display:flex;gap:8px;align-items:flex-start;background:none;border:none;
+  padding:0 var(--s1);font-size:11px;color:var(--muted);line-height:1.75;margin-top:var(--s4);opacity:.85}
+.tipcard svg{width:15px;height:15px;flex:0 0 auto;color:var(--accent);opacity:.75;margin-top:2px}
+.tipcard b{color:var(--ink);font-weight:700}
+.pickbar .sname{font-size:15px;font-weight:800;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickbar .seasonwrap{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.pickbar .seasonwrap span{font-size:11px;color:var(--muted)}
+.pickbar select{
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink);
+  background:var(--surface2);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:9px 10px;max-width:52vw;min-height:38px;
+}
+.btn-all{
+  width:100%;min-height:48px;margin:0 0 var(--s4);padding:0 var(--s4);
+  font-family:inherit;font-size:15px;font-weight:800;
+  background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;gap:var(--s2);
+}
+.btn-all .caret{font-size:11px;opacity:.7}
+.seasonhead{font-size:11.5px;color:var(--muted);font-weight:700;margin:0 var(--s1) var(--s2);letter-spacing:.2px}
+.ep{
+  display:flex;gap:var(--s3);align-items:center;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s3);
+  margin-bottom:var(--s2);
+}
+.num{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--surface2);
+  display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--muted);
+}
+.ep.is-saved .num{color:var(--accent);background:rgba(61,220,132,.10)}
+.info{flex:1 1 auto;min-width:0}
+.info h2{font-size:14.5px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+.en{font-size:11px;color:var(--muted);margin:2px 0 0;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:11.5px;color:var(--muted);display:flex;gap:5px;align-items:center;margin-top:6px;white-space:nowrap;overflow:hidden}
+.saved-tag{color:var(--accent);font-weight:700;display:none;align-items:center;gap:4px}
+.ep.is-saved .saved-tag{display:inline-flex}
+.act{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+button{font-family:inherit;cursor:pointer;transition:transform .08s ease,opacity .15s}
+button:active{transform:scale(.97)}
+.btn-dl,.btn-play,.btn-upd{
+  min-height:44px;min-width:96px;padding:0 var(--s3);border-radius:var(--r-sm);
+  font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--surface2);color:var(--ink);border:1px solid var(--line2);
+}
+.btn-dl svg,.btn-play svg,.btn-upd svg{width:16px;height:16px;flex:0 0 auto}
+.btn-dl[disabled]{opacity:.7}
+.btn-dl.busy{color:var(--accent);border-color:rgba(61,220,132,.35)}
+.btn-upd{min-width:60px;font-size:12px;color:var(--accent);border-color:rgba(61,220,132,.3)}
+.btn-app{min-height:32px;min-width:96px;padding:0 4px;border-radius:var(--r-sm);
+  font-size:10px;font-weight:700;line-height:1.15;white-space:normal;
+  background:transparent;color:var(--muted);border:1px solid var(--line)}
+.dlhint{display:none;font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:6px;white-space:normal}
+.ep.is-dlsent .dlhint{display:block}
+.ep.is-dlsent .btn-dl{color:var(--accent);border-color:rgba(61,220,132,.35)}
+.storecard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4);margin:0 0 var(--s3)}
+.storelbl{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);font-weight:700}
+.storeval{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:.2px}
+.storecard .lnk{margin:8px 0 0;padding:6px 0;display:inline-block}
+.emptycard{background:var(--surface);border:1px dashed var(--line2);border-radius:var(--r-md);padding:var(--s4);text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.emptycard svg{width:22px;height:22px;opacity:.55;margin-bottom:6px;display:inline-block}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+.lnk{background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;padding:6px 2px;text-decoration:underline;margin-inline-start:auto}
+.actions2{display:flex;gap:var(--s2)}
+.btn-import,.btn-sync{
+  flex:1 1 0;min-width:0;min-height:44px;padding:0 var(--s2);
+  font-size:12.5px;font-weight:700;border-radius:var(--r-md);
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-sync{color:var(--muted)}
+.btn-import svg,.btn-sync svg{width:16px;height:16px;flex:0 0 auto}
+.secttl{font-size:11.5px;font-weight:800;color:var(--muted);margin:var(--s5) var(--s1) var(--s2);letter-spacing:.3px}
+.actitem{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s3);margin-bottom:var(--s2)}
+.actitem .atop{display:flex;justify-content:space-between;gap:var(--s2);font-size:13px;font-weight:700;margin-bottom:var(--s2)}
+.actitem .atop span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actitem .ameta{font-size:11px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:var(--s2)}
+.actempty{font-size:12px;color:var(--muted);padding:var(--s2) var(--s1)}
+.srow{display:flex;align-items:center;gap:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px var(--s3);margin-bottom:6px;font-size:12.5px}
+.snum{width:22px;color:var(--muted);font-weight:800;flex:0 0 auto}
+.stitle{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext;font-weight:600}
+.ssize{color:var(--muted);font-size:11px;flex:0 0 auto}
+.ssize.part{color:var(--danger)}
+.sdel{height:44px;min-width:52px;padding:0 10px;border-radius:var(--r-sm);background:transparent;
+  border:1px solid rgba(255,128,128,.24);color:var(--danger);display:grid;place-items:center;
+  font-size:11px;font-weight:800;font-family:inherit}
+.splay{width:44px;height:44px;min-width:44px;border-radius:var(--r-sm);background:var(--surface2);border:1px solid var(--line2);color:var(--ink);display:grid;place-items:center;padding:0}
+.splay svg{width:16px;height:16px}
+.btn-stop2{
+  width:100%;min-height:44px;margin-top:var(--s3);padding:0 var(--s4);font-size:13.5px;font-weight:800;
+  background:transparent;color:var(--danger);border:1px solid rgba(255,128,128,.28);border-radius:var(--r-md);
+}
+.setcard{display:flex;align-items:center;gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s4)}
+.setlogo{width:46px;height:46px;border-radius:12px;flex:0 0 auto}
+.setname{font-size:15px;font-weight:800}
+.setver{font-size:11.5px;color:var(--muted);margin-top:3px}
+.diag{font-size:10.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all;color:var(--muted);
+  margin:8px 0 0;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.setnote{font-size:12px;color:var(--muted);line-height:1.85;margin:var(--s4) var(--s1)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:none}
+.setlbl{font-size:12px;color:var(--muted)}
+.setval{font-size:12.5px;font-weight:700;unicode-bidi:plaintext}
+.btn-pick{
+  width:100%;min-height:44px;padding:0 var(--s4);font-size:13px;font-weight:700;
+  background:var(--surface2);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-md);
+}
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:var(--s1);
+  background:rgba(12,18,14,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:6px var(--s2) calc(6px + env(safe-area-inset-bottom));
+}
+.tab{
+  flex:1 1 0;min-height:52px;background:none;border:none;color:var(--muted);
+  font-family:inherit;font-size:11px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:6px 4px;border-radius:var(--r-md);
+}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--accent);background:rgba(61,220,132,.10)}
+.sheet{position:fixed;inset:0;background:rgba(3,7,5,.74);display:none;align-items:flex-end;z-index:60}
+.sheet.on{display:flex}
+.sheet .panel{
+  background:var(--surface);border-top-left-radius:20px;border-top-right-radius:20px;
+  width:100%;padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line2);
+}
+.sheet h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.sheet p{margin:0 0 var(--s3);font-size:12.5px;color:var(--muted);line-height:1.7}
+.sheet .btns{display:flex;gap:var(--s2);margin-top:var(--s4)}
+.sheet .btns button{flex:1;min-height:46px;font-size:14px;font-weight:800;border-radius:var(--r-md)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line2)}
+.btn-stop{background:transparent;color:var(--danger);border:1px solid rgba(255,128,128,.3)}
+.sheet .btns .btn-dl{background:var(--accent);color:var(--accent-ink);border:none}
+.selrow{display:flex;gap:var(--s3);margin:0 0 var(--s2)}
+.lnk2{background:none;border:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:700;padding:6px 0}
+.rangepick{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin:0 0 var(--s2);flex-wrap:wrap}
+.rangepick input{
+  width:58px;min-height:36px;font-family:inherit;font-size:13px;font-weight:700;text-align:center;
+  color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;
+}
+.qlist{overflow:auto;max-height:38vh;margin:var(--s2) 0 var(--s1);border-top:1px solid var(--line)}
+.qrow{display:flex;gap:var(--s2);align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.qrow input{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+.qrow .qnum{width:20px;color:var(--muted);font-weight:800;flex:0 0 auto;font-size:12px}
+.qrow .qtitle{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.qrow .qsize{color:var(--muted);flex:0 0 auto;font-size:11px}
+.chip{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);flex:0 0 auto}
+.chip.wait{color:var(--muted)}
+.chip.run{color:var(--accent);border-color:rgba(61,220,132,.35)}
+.chip.ok{color:var(--accent);border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.08)}
+.chip.old{color:#e0c36a;border-color:rgba(224,195,106,.3)}
+.chip.bad{color:var(--danger);border-color:rgba(255,128,128,.3)}
+.qsum{font-size:12px;color:var(--muted);margin:var(--s2) 0 0}
+.step{font-size:11.5px;font-weight:800;color:var(--muted);margin:var(--s4) 0 var(--s2);letter-spacing:.2px}
+.picked{font-size:11.5px;color:var(--muted);margin-top:var(--s2);line-height:1.6}
+.picked.ok{color:var(--accent)}
+.prog{width:100%;margin-top:var(--s3);display:none}
+.prog.on{display:block}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar > i{display:block;height:100%;width:0%;background:var(--accent);transition:width .18s}
+.plabel{font-size:11px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;gap:var(--s2)}
+.player{position:fixed;inset:0;background:#000;display:none;z-index:80;flex-direction:column}
+.player.on{display:flex}
+.player video{width:100%;height:100%;background:#000;object-fit:contain}
+.pclose{
+  position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2;
+  background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--r-sm);padding:10px 14px;font-size:13px;min-height:44px;
+}
+.toast{
+  position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%);
+  background:#1b2620;color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-md);
+  padding:10px 16px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:90;max-width:90vw;text-align:center;
+}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <img class="logo" src="./icon-192.png" width="34" height="34" alt="">
+    <div style="flex:1 1 auto">
+      <h1>مسلسلات وأفلام</h1>
+      <div class="sub">ترجمة عربية · من غير نت</div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="view on" id="viewLib">
+    <div id="libHome">
+      <div class="libhead">
+        <span class="libttl">مكتبتك</span>
+        <span class="libmeta" id="libMeta">—</span>
+      </div>
+      <div id="seriesCards"></div>
+      <div class="tipcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 19h15"/></svg>
+        <div><b>نزّل الحلقة مرة واحدة، وشغّلها من غير نت.</b> الملف بيتحفظ على جهازك، والترجمة العربية محروقة على الفيديو.</div>
+      </div>
+    </div>
+
+    <div id="seriesPage" hidden>
+      <button class="back" id="backBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+        <span>المكتبة</span>
+      </button>
+      <div class="shead">
+        <h2 id="seriesTitle">—</h2>
+        <div class="smeta" id="seriesSub">—</div>
+      </div>
+      <div class="pickbar">
+        <select id="seriesSel" hidden></select>
+        <span class="sname" id="seriesName" hidden>—</span>
+        <div class="seasonwrap"><span>الموسم</span><select id="seasonSel"></select></div>
+      </div>
+      <button class="btn-all" id="dlAllBtn">تحميل الكل <span class="caret">▾</span></button>
+      <div class="seasonhead" id="seasonHead"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section class="view" id="viewDl">
+    <div class="storecard">
+      <div class="storelbl"><span class="dot"></span> المحفوظ على جهازك</div>
+      <div class="storeval" id="storageLine">ولا حاجة</div>
+      <button id="cleanBtn" class="lnk">امسح الملفات الزايدة</button>
+    </div>
+    <div class="actions2">
+      <button class="btn-import" id="importBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V9.5"/><path d="m7.5 13.5 4.5-4.5 4.5 4.5"/><path d="M5 5.5h14"/></svg>
+        <span>استورد حلقة</span></button>
+      <button class="btn-sync" id="syncBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 8"/><path d="M19.5 4v4h-4"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 16"/><path d="M4.5 20v-4h4"/></svg>
+        <span>مزامنة</span></button>
+    </div>
+    <div class="secttl">بينزّل دلوقتي</div>
+    <div id="actList"></div>
+    <div class="prog" id="qProg">
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="plabel"><span id="qTxt">—</span><span id="qPct">0%</span></div>
+    </div>
+    <button class="btn-stop2" id="qStop" hidden>وقّف التحميل</button>
+
+    <div class="secttl">المحفوظ على الجهاز</div>
+    <div id="savedList"></div>
+  </section>
+
+  <section class="view" id="viewSet">
+    <div class="setcard">
+      <img class="setlogo" src="./icon-192.png" alt="">
+      <div>
+        <div class="setname">مسلسلات وأفلام</div>
+        <div class="setver">نسخة 1.0 · بتشتغل من غير نت</div>
+      </div>
+    </div>
+    <div class="setcard" style="display:block;margin-top:var(--s3)">
+      <div class="setrow"><span class="setlbl">المكتبة</span><span class="setval" id="libInfo">—</span></div>
+      <div class="setrow"><span class="setlbl">الموسم الحالي</span><span class="setval" id="seasonInfo">—</span></div>
+    </div>
+    <div class="setcard" style="display:block;margin-top:var(--s3)">
+      <div class="setrow"><span class="setlbl">تشخيص (للقراءة فقط)</span><span class="setval" id="diagState">—</span></div>
+      <pre class="diag" id="diagBox">—</pre>
+    </div>
+    <p class="setnote">الحلقات بتتحفظ على جهازك مرة واحدة، وبعدها بتشتغل من غير نت خالص. الترجمة عربية محروقة على الفيديو، والعنوان والكريديت مقصوصين من الأول والآخر.</p>
+    <button class="btn-pick" id="updBtn">حدّث التطبيق</button>
+    <div class="setnote" id="updInfo">لو فيه نسخة أحدث على السيرفر، الزرار ده بيجيبها.</div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="tab on" data-view="viewLib">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5h16"/><path d="M4 12h16"/><path d="M4 17.5h10"/></svg>
+    <span>المكتبة</span></button>
+  <button class="tab" data-view="viewDl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 18.5h15"/></svg>
+    <span>المحمّل</span></button>
+  <button class="tab" data-view="viewSet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9"/><path d="M17 7h3"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>
+    <span>إعدادات</span></button>
+</nav>
+
+<div class="sheet" id="confirmSheet">
+  <div class="panel">
+    <h3 id="cfTitle">تنزيل الحلقة</h3>
+    <p id="cfBody"></p>
+    <div class="btns">
+      <button class="btn-ghost" id="cfCancel">إلغاء</button>
+      <button class="btn-pick" id="cfInApp" hidden>نزّل جوه التطبيق</button>
+      <button class="btn-dl" id="cfOk">نزّل</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="dlSheet">
+  <div class="panel" style="max-height:90vh;display:flex;flex-direction:column">
+    <h3 id="dlTitle">تحميل الحلقات</h3>
+    <p>اختار اللي عايزه، وهو بينزّل ورا بعضه. اللي محفوظ بيتخطّى لوحده.</p>
+    <div class="selrow">
+      <button class="lnk2" id="selAll">اختار الكل</button>
+      <button class="lnk2" id="selNone">نظّف الاختيار</button>
+    </div>
+    <div class="rangepick">
+      <span>من حلقة</span>
+      <input type="number" id="rFrom" min="1" max="26" inputmode="numeric" placeholder="1">
+      <span>إلى حلقة</span>
+      <input type="number" id="rTo" min="1" max="26" inputmode="numeric" placeholder="10">
+      <button class="lnk2" id="rApply">اختار المدى</button>
+    </div>
+    <div class="qlist" id="qlist"></div>
+    <div class="qsum" id="qsum">—</div>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn-ghost" id="qClose">إغلاق</button>
+      <button class="btn-dl" id="qStart">حمّل المختار</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="syncSheet">
+  <div class="panel" style="max-height:88vh;overflow:auto">
+    <h3>مزامنة الحلقات</h3>
+    <p>بدل ما تنقل الحلقات واحدة واحدة: صدّر اللي محفوظ على اللابتوب في ملف واحد، انقله للموبايل بكابل، وبعدين استورده هنا. الحلقات هتبقى محفوظة كلها مرة واحدة.</p>
+    <div class="step">من اللابتوب</div>
+    <button class="btn-pick" id="expBtn">صدّر المحفوظ في ملف واحد</button>
+    <div class="picked" id="expInfo">—</div>
+    <button class="btn-pick" id="expMp4Btn" style="margin-top:8px">صدّر الحلقات كملفات mp4</button>
+    <div class="picked" id="expMp4Info">ملف mp4 لكل حلقة محفوظة، بيتعمل من النسخة اللي على جهازك من غير أي تحميل.</div>
+    <div class="step">على الموبايل</div>
+    <button class="btn-pick" id="impSyncPick">استورد ملف المزامنة</button>
+    <input type="file" id="impSyncFile" accept=".mslsync,.tmntsync,.bin,.zip,application/octet-stream" hidden>
+    <div class="picked" id="syncPicked">ما اخترتش ملف لسه</div>
+    <div class="prog" id="syncProg">
+      <div class="bar"><i id="syncBar"></i></div>
+      <div class="plabel"><span class="ptxt" id="syncTxt">بيتزامن…</span><span class="ppct" id="syncPct">0%</span></div>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <button class="btn-ghost" id="syncClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="importSheet">
+  <div class="panel" style="max-height:88vh;overflow:auto">
+    <h3>استورد حلقة من الموبايل</h3>
+    <p>نزّلت الحلقة على اللابتوب؟ انقل الملف على الموبايل، وبعدين اختار الحلقة واختار الملف. مش محتاج نت خالص.</p>
+    <div class="step">١. اختار الحلقة</div>
+    <select id="impEp"></select>
+    <div class="step">٢. اختار ملف الفيديو</div>
+    <button class="btn-pick" id="impPick">اختار الملف من الموبايل</button>
+    <input type="file" id="impFile" accept="video/*,.mp4,.webm,.mkv" hidden>
+    <div class="picked" id="impPicked">ما اخترتش ملف لسه</div>
+    <div class="prog" id="impProg">
+      <div class="bar"><i id="impBar"></i></div>
+      <div class="plabel"><span class="ptxt" id="impTxt">بيتحفظ…</span><span class="ppct" id="impPct">0%</span></div>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <button class="btn-ghost" id="impCancel">إلغاء</button>
+      <button class="btn-dl" id="impOk" disabled>احفظ الحلقة</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="clearSheet">
+  <div class="panel">
+    <h3>امسح الملفات الزايدة؟</h3>
+    <p>هيتشال <b id="clSize">—</b> من ملفات قديمة (<span id="clCount">0</span> ملف) مابقاش لها حلقة في القائمة.<br>الحلقات اللي محفوظة على جهازك مش هتتأثر خالص.</p>
+    <div class="btns">
+      <button class="btn-ghost" id="clCancel">إلغاء</button>
+      <button class="btn-dl" id="clOk">امسح</button>
+    </div>
+  </div>
+</div>
+
+<div class="player" id="player">
+  <button class="pclose" id="pClose">إغلاق</button>
+  <video id="video" controls playsinline preload="metadata"></video>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VIDEO_CACHE = 'tmnt-videos-v1';
+/* المكتبة: مسلسلات ← مواسم ← حلقات. كل حلقة لها id ثابت، ومفاتيح الحفظ مبنية عليه. */
+let LIB = {series: []};
+let ALLEPS = [];   // كل الحلقات في كل المسلسلات والمواسم
+let EPS = [];      // حلقات الموسم المختار
+let curS = 0, curSea = 0;
+const $ = s => document.querySelector(s);
+const I_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>';
+const I_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8L19 12z"/></svg>';
+const I_UPD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.2v4h-4"/></svg>';
+const fmtSize = b => (b/1048576).toFixed(1) + ' ميجا';
+const fmtTime = s => {
+  s = Math.round(s||0);
+  const m = Math.floor(s/60), sec = s%60;
+  return m + ':' + String(sec).padStart(2,'0');
+};
+function toast(msg, ms=2600){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), ms);
+}
+async function vcache(){ return caches.open(VIDEO_CACHE); }
+const vurl = ep => (ep.base || '') + ep.file + '?v=' + ep.size;
+/* ملفات مستوردة من الموبايل: بتتحفظ بمفتاح على رقم الحلقة،
+   فتشتغل مع أي صف لنفس الحلقة. البيانات الوصفية في localStorage. */
+const IMPORTS_KEY = 'tmnt_imports_v1';
+let IMPORTS = {};
+try{ IMPORTS = JSON.parse(localStorage.getItem(IMPORTS_KEY) || '{}') || {}; }catch(e){ IMPORTS = {}; }
+const impKey = id => new URL('./imp/' + id + '.video', location.href).href;
+/* الحلقات اللي اتسلّمت لمدير التنزيلات: بنفتكرها عشان الصف ما يدّعيش إنها محفوظة جوه التطبيق */
+const DLSENT_KEY = 'tmnt_dlsent_v1';
+let DLSENT = {};
+try{ DLSENT = JSON.parse(localStorage.getItem(DLSENT_KEY) || '{}') || {}; }catch(e){ DLSENT = {}; }
+function saveDlsent(){ try{ localStorage.setItem(DLSENT_KEY, JSON.stringify(DLSENT)); }catch(e){} }
+function saveImports(){ try{ localStorage.setItem(IMPORTS_KEY, JSON.stringify(IMPORTS)); }catch(e){} }
+/* المفتاح ده بيخص أنهي حلقة؟ (النسخة الحالية، أو نسخة قديمة، أو مستوردة) */
+function epFromKey(url){
+  try{
+    const p = decodeURIComponent(new URL(url).pathname);
+    const m = p.match(/\/imp\/(.+)\.video$/);
+    if(m) return {imp: true, id: m[1]};
+    const f = p.split('/').pop();
+    const ep = ALLEPS.find(e => e.file === f);
+    if(ep) return {imp: false, id: ep.id, file: f};
+  }catch(e){}
+  return null;
+}
+const epExists = id => ALLEPS.some(e => e.id === id);
+/* الملف المحفوظ للحلقة: النسخة الحالية، أو المستوردة، أو أي نسخة قديمة */
+async function savedEntry(ep){
+  const c = await vcache();
+  const cur = await c.match(vurl(ep));
+  if(cur) return {resp: cur, current: true, imp: false, key: vurl(ep)};
+  if(IMPORTS[ep.id]){
+    const r = await c.match(impKey(ep.id));
+    if(r) return {resp: r, current: true, imp: true, key: impKey(ep.id)};
+  }
+  for(const req of await c.keys()){
+    const info = epFromKey(req.url);
+    if(info && !info.imp && info.id === ep.id){
+      const r = await c.match(req);
+      if(r) return {resp: r, current: false, imp: false, key: req.url};
+    }
+  }
+  return null;
+}
+async function savedHit(ep){
+  const e = await savedEntry(ep);
+  return e ? e.resp : null;
+}
+async function isSaved(ep){ return !!(await savedEntry(ep)); }
+let pendingOrphanBytes = 0;
+async function storeStats(){
+  const c = await vcache();
+  const keep = new Set();
+  ALLEPS.forEach(ep => keep.add(new URL(vurl(ep), location.href).href));
+  Object.keys(IMPORTS).forEach(id => keep.add(impKey(id)));
+  let live = 0, liveN = 0, orph = 0, orphN = 0;
+  const orphans = [];
+  for(const req of await c.keys()){
+    const r = await c.match(req);
+    let sz = 0;
+    if(r){ const cl = Number(r.headers.get('content-length')); sz = cl > 0 ? cl : (await r.blob()).size; }
+    if(/\/part\//.test(new URL(req.url).pathname)) continue;   // أجزاء تنزيل شغالة، مش ملفات زايدة
+    const info = epFromKey(req.url);
+    const belongs = keep.has(req.url) || (info && (info.imp ? !!IMPORTS[info.id] : epExists(info.id)));
+    if(belongs){ live += sz; liveN++; }
+    else { orph += sz; orphN++; orphans.push({req, sz}); }
+  }
+  return {live, liveN, orph, orphN, orphans};
+}
+/* مصدر واحد للحقيقة: بنمر على كل حلقة في المكتبة ونسأل الكاش نفسه،
+   فالإجمالي والعدد والقايمة كلهم من نفس القراءة. */
+async function savedRows(){
+  const rows = [];
+  for(const ep of ALLEPS){
+    const e = await savedEntry(ep);
+    if(!e) continue;
+    let sz = 0;
+    try{ sz = (await e.resp.clone().blob()).size; }
+    catch(err){ sz = Number(e.resp.headers.get('content-length')) || 0; }
+    const declared = declaredFor(ep, e);
+    rows.push({ep, sz: sz, old: !e.current, imp: !!e.imp, declared: declared, partial: !!(declared && sz < declared)});
+  }
+  return rows;
+}
+async function updateStorage(){
+  try{
+    const s = await storeStats();
+    pendingOrphanBytes = s.orph;
+    const rows = await savedRows();
+    const bytes = rows.reduce((a, r) => a + r.sz, 0);
+    const nOld = rows.filter(r => r.old).length;
+    const nPart = rows.filter(r => r.partial).length;
+    $('#storageLine').textContent = rows.length
+      ? (fmtSize(bytes) + ' · ' + rows.length + ' حلقة'
+          + (nOld ? ' · منها ' + nOld + ' نسخة قديمة' : '')
+          + (nPart ? ' · ' + nPart + ' ناقصة' : ''))
+      : 'مفيش حلقات محفوظة';
+    $('#cleanBtn').textContent = 'امسح الملفات الزايدة (' + fmtSize(s.orph) + ')';
+    $('#cleanBtn').style.display = s.orphN ? 'inline-block' : 'none';
+    renderSaved(rows);
+  }catch(e){ $('#storageLine').textContent = '—'; }
+}
+/* تنظيف تلقائي عند فتح الصفحة: بيشيل الملفات اللي مابقاش لها حلقة في القائمة */
+async function pruneStore(){
+  try{
+    const s = await storeStats();
+    const c = await vcache();
+    for(const o of s.orphans) await c.delete(o.req);
+    for(const id of Object.keys(IMPORTS)){
+      if(!ALLEPS.some(e => e.id === id) || !(await c.match(impKey(id)))){
+        delete IMPORTS[id]; saveImports();
+      }
+    }
+    return {removed: s.orphN, freed: s.orph};
+  }catch(e){ return {removed:0, freed:0}; }
+}
+$('#cleanBtn').addEventListener('click', async ()=>{
+  try{
+    const s = await storeStats();
+    if(!s.orphN){ toast('مفيش ملفات زايدة. كل اللي على جهازك بيخص حلقات في القائمة.', 4000); return; }
+    $('#clSize').textContent = fmtSize(s.orph);
+    $('#clCount').textContent = s.orphN;
+    $('#clearSheet').classList.add('on');
+  }catch(e){ toast('حصلت مشكلة: ' + e.message, 4000); }
+});
+$('#clCancel').addEventListener('click', ()=> $('#clearSheet').classList.remove('on'));
+$('#clOk').addEventListener('click', async ()=>{
+  $('#clearSheet').classList.remove('on');
+  try{
+    const c = await vcache();
+    const keep = new Set();
+    ALLEPS.forEach(ep => keep.add(new URL(vurl(ep), location.href).href));
+    Object.keys(IMPORTS).forEach(id => keep.add(impKey(id)));
+    let freed = 0, n = 0;
+    for(const req of await c.keys()){
+      if(keep.has(req.url)) continue;
+      const r = await c.match(req);
+      if(r){ const cl = Number(r.headers.get('content-length')); freed += cl > 0 ? cl : (await r.blob()).size; }
+      await c.delete(req); n++;
+    }
+    await updateStorage();
+    render();
+    toast(n ? 'اتشال ' + fmtSize(freed) + ' (' + n + ' ملف قديم). الحلقات المحفوظة زي ما هي.' : 'مفيش ملفات زايدة.', 5000);
+  }catch(e){ toast('ما قدرتش أمسح: ' + e.message, 4000); }
+});
+function seasonTitle(se){ return (se && (se.title_ar || se.title_en)) || 'موسم'; }
+function render(){
+  const list = $('#list'); list.innerHTML = '';
+  const sr = LIB.series[curS], se = sr && sr.seasons[curSea];
+  $('#seasonHead').textContent = se ? seasonTitle(se) : '';
+  const nums = EPS.map(e => e.num);
+  if(nums.length){
+    const lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+    ['#rFrom','#rTo'].forEach(sel => { const i = $(sel); i.min = String(lo); i.max = String(hi); i.placeholder = sel === '#rFrom' ? String(lo) : String(hi); });
+  }
+  EPS.forEach(ep => {
+    const el = document.createElement('div');
+    const im = IMPORTS[ep.id];
+    const mTime = im ? (im.seconds ? fmtTime(im.seconds) : '—') : fmtTime(ep.seconds);
+    const mSize = im ? im.size : ep.size;
+    el.className = 'ep'; el.dataset.file = ep.file; el.dataset.num = ep.num; el.dataset.id = ep.id;
+    el.innerHTML = `
+      <div class="num">${ep.num}</div>
+      <div class="info">
+        <h2>${ep.title_ar || ep.title_en}</h2>
+        <p class="en">${ep.title_en || ''}</p>
+        <div class="meta"><span>${mTime}</span><span>·</span><span>${fmtSize(mSize)}</span><span>·</span><span class="qtag">${im ? 'ملفك' : 'جودة ' + (ep.h || 360) + 'p'}</span>
+          <span class="saved-tag">✓ ${im ? 'محفوظة (مستوردة)' : 'محفوظة'}</span></div>
+      </div>
+      <div class="act">
+        <button class="btn-dl">${I_DL}<span>نزّل</span></button>
+        <button class="btn-play" hidden>${I_PLAY}<span>شغّل</span></button>
+      </div>`;
+    const dl = el.querySelector('.btn-dl');
+    const pl = el.querySelector('.btn-play');
+    dl.addEventListener('click', () => askDownload(ep, el));
+    pl.addEventListener('click', () => play(ep, el));
+    list.appendChild(el);
+  });
+  EPS.forEach(async ep => {
+    const el = document.querySelector(`.ep[data-id="${ep.id}"]`);
+    if(!el) return;
+    const e = await savedEntry(ep);
+    if(!e){ if(DLSENT[ep.id]) el.classList.add('is-dlsent'); return; }
+    const sz = await entrySize(e), declared = declaredFor(ep, e);
+    if(declared && sz && sz < declared){ markPartial(el, ep, sz); return; }
+    if(e.current) markSaved(el); else markOld(el, ep);
+  });
+  updateStorage();
+}
+function markSaved(el){
+  el.classList.add('is-saved');
+  el.classList.remove('is-old','is-dlsent','is-partial');
+  const st = el.querySelector('.saved-tag');
+  if(st) st.textContent = '✓ محفوظة';
+  const sid = el.dataset.id;
+  if(sid && DLSENT[sid]){ delete DLSENT[sid]; saveDlsent(); }
+  const q = el.querySelector('.qtag'); if(q) q.style.display = 'none';
+  const dl = el.querySelector('.btn-dl'); const pl = el.querySelector('.btn-play');
+  const up = el.querySelector('.btn-upd');
+  if(up) up.remove();
+  const ap = el.querySelector('.btn-app'); if(ap) ap.hidden = true;
+  dl.hidden = true; pl.hidden = false;
+}
+function markOld(el, ep){
+  el.classList.add('is-saved','is-old');
+  const qq = el.querySelector('.qtag'); if(qq) qq.style.display = 'none';
+  const dl = el.querySelector('.btn-dl'); const pl = el.querySelector('.btn-play');
+  dl.hidden = true; pl.hidden = false;
+  el.querySelector('.saved-tag').textContent = '✓ نسخة قديمة';
+  let up = el.querySelector('.btn-upd');
+  if(!up){
+    up = document.createElement('button');
+    up.className = 'btn-upd';
+    up.innerHTML = I_UPD + '<span>حدّث</span>';
+    el.querySelector('.act').appendChild(up);
+  }
+  up.hidden = false;
+  up.onclick = () => askDownload(ep, el);
+}
+/* الحجم اللي بنقارن بيه: لحلقة من المكتبة = الحجم المعلن في library.json.
+   لملف مستورد = حجم الملف اللي هو استورده (مش حجم نسختنا)، وإلا ملف سليم
+   ممكن يتقال عليه «ناقصة» غلط لمجرد إن حجمه مختلف. */
+function declaredFor(ep, e){
+  if(e && e.imp){
+    const im = IMPORTS[ep.id];
+    const s = im && Number(im.size);
+    return s > 0 ? s : 0;
+  }
+  return Number(ep.size) || 0;
+}
+/* حجم اللي متخزن فعلاً للحلقة (من غير ما نفك الملف كله) */
+async function entrySize(e){
+  const cl = Number(e.resp.headers.get('content-length'));
+  if(cl > 0) return cl;
+  try{ return (await e.resp.clone().blob()).size; }catch(err){ return 0; }
+}
+/* حلقة ناقصة: ملف موجود بس أصغر من الحجم المعلن. مبتتعدّش محفوظة كاملة،
+   وبتتعرض بـ«كمّل» بدل «شغّل» عشان مايتفتحش ملف مقطوع. */
+function markPartial(el, ep, sz){
+  el.classList.add('is-saved','is-partial');
+  el.classList.remove('is-old','is-dlsent');
+  const q = el.querySelector('.qtag'); if(q) q.style.display = 'none';
+  const pl = el.querySelector('.btn-play'); if(pl) pl.hidden = true;
+  const dl = el.querySelector('.btn-dl');
+  if(dl){ dl.hidden = false; const sp = dl.querySelector('span'); if(sp) sp.textContent = 'كمّل'; }
+  const up = el.querySelector('.btn-upd'); if(up) up.remove();
+  const tag = el.querySelector('.saved-tag');
+  if(tag) tag.textContent = '✓ ناقصة ' + fmtSize(sz);
+}
+let pending = null;
+/* لو الفيديو على نفس أصل التطبيق، كروم بيسلّم الرابط العادي لمدير التنزيلات،
+   فالتنزيل بيكمّل بره التطبيق ولو قفلته. لو على أصل تاني، بنستخدم التنزيل الداخلي. */
+function sameOriginEp(ep){
+  try{ return new URL(ep.base, location.href).origin === location.origin; }catch(e){ return false; }
+}
+function nativeDownload(ep){
+  const a = document.createElement('a');
+  a.href = vurl(ep);
+  a.download = dlName(ep);
+  a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('بدأ التنزيل في مدير التنزيلات. بيكمّل ولو قفلت التطبيق.', 6000);
+}
+function askDownload(ep, el){
+  const native = sameOriginEp(ep);
+  pending = {ep, el, kind: native ? 'native' : 'inapp'};
+  $('#cfTitle').textContent = `الحلقة ${ep.num} — ${ep.title_ar || ep.title_en}`;
+  if(native){
+    $('#cfBody').innerHTML = `هتنزّل <b>${fmtSize(ep.size)}</b> في مدير التنزيلات (${fmtTime(ep.seconds)})، وتلاقيها في مجلد التنزيلات على الموبايل. التنزيل بيكمّل ولو قفلت التطبيق.`;
+    $('#cfInApp').hidden = false;
+    $('#cfOk').textContent = 'نزّل';
+  }else{
+    $('#cfBody').innerHTML = `هتنزّل <b>${fmtSize(ep.size)}</b> جوه التطبيق (${fmtTime(ep.seconds)}) وتشتغل أوفلاين.<br>لو النت فصل أو قفلت الشاشة، بيكمّل لوحده لما ترجع.`;
+    $('#cfInApp').hidden = true;
+    $('#cfOk').textContent = 'نزّل';
+  }
+  $('#confirmSheet').classList.add('on');
+}
+$('#cfCancel').addEventListener('click', ()=>{ $('#confirmSheet').classList.remove('on'); pending = null; });
+$('#cfInApp').addEventListener('click', async ()=>{
+  $('#confirmSheet').classList.remove('on');
+  if(!pending) return;
+  const {ep, el} = pending; pending = null;
+  await download(ep, el);
+});
+$('#cfOk').addEventListener('click', async ()=>{
+  $('#confirmSheet').classList.remove('on');
+  if(!pending) return;
+  const {ep, el, kind} = pending; pending = null;
+  if(kind === 'drop'){ await dropPartial(ep); return; }
+  if(kind === 'native'){ nativeDownload(ep); return; }
+  await download(ep, el);
+});
+/* الرابط على نفس الأصل (سيرفس وركر) عشان كروم يسلمه لمدير التنزيلات ويكمّل بره التطبيق */
+function dlName(ep){ return 'mosalsalat-s' + (ep.seasonNum || 1) + '-e' + String(ep.num).padStart(2,'0') + '.mp4'; }
+function handToDownloader(ep, el){
+  const name = dlName(ep);
+  const u = './dl?u=' + encodeURIComponent(new URL(vurl(ep), location.href).href) + '&n=' + encodeURIComponent(name);
+  const a = document.createElement('a');
+  a.href = u; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  DLSENT[ep.id] = Date.now(); saveDlsent();
+  if(el) el.classList.add('is-dlsent');
+  toast('اتسلّمت للتنزيلات. التنزيل بيكمّل بره التطبيق.', 5000);
+}
+/* التنزيل جوه التطبيق: طلب واحد بس للشبكة (من غير Range لو الملف من الأول،
+   أو Range مفتوح من آخر بايت وصلنا له لو بنكمّل)، والبايتات بتتحفظ في الكاش
+   كل 4 ميجا وهي واصلة. طلب واحد أسرع بكتير من طلبات مجزّأة، ولو التنزيل اتقطع
+   بنكمّل من آخر شريحة محفوظة. */
+const PART_SIZE = 4 * 1024 * 1024;
+const BUILD = 'v52';   /* لازم يتغيّر مع كل نشر، وبيتعرض في التشخيص */
+const partKey = (id, i) => new URL('./part/' + encodeURIComponent(id) + '/' + i, location.href).href;
+async function listSlices(c, id){
+  const out = [];
+  let have = 0;
+  for(let i = 0; ; i++){
+    const m = await c.match(partKey(id, i));
+    if(!m) break;
+    const bl = await m.blob();
+    if(!bl.size) break;
+    out.push(bl); have += bl.size;
+  }
+  return {slices: out, have: have};
+}
+/* لو الاتصال الواحد مخنوق (سيرفر بيحدد سرعة كل اتصال)، بنفتح اكتر من اتصال.
+   بنقيس أول ثانيتين على اتصال واحد، ولو السرعة تحت الحد بنكمّل بالتوازي.
+   الاختيار بيتحفظ عشان التنزيل اللي بعده يبدأ على الطريقة الصح. */
+const TARGET_MIN = 1.5 * 1024 * 1024;   /* بايت/ث: أقل من كده يعني الاتصال الواحد مخنوق */
+const PAR_MAX = 6;
+function segRanges(from, total, n){
+  const out = [], size = Math.ceil((total - from) / n);
+  for(let i = 0; i < n; i++){
+    const a = from + i * size, b = Math.min(total, a + size) - 1;
+    if(a <= b) out.push([a, b]);
+  }
+  return out;
+}
+async function fetchToCache(ep, onProgress, signal){
+  const c = await vcache();
+  const total = Number(ep.size) || 0;
+  if(!total) throw new Error('حجم الحلقة مش معروف');
+  let seed = null, have = 0;
+  try{
+    const cur = await c.match(vurl(ep));
+    if(cur){
+      const bl = await cur.blob();
+      if(bl.size > 0 && bl.size < total){ seed = bl; have = bl.size; }
+    }
+    if(!seed){
+      const sl = await listSlices(c, ep.id);
+      if(sl.have > 0 && sl.have < total){ seed = new Blob(sl.slices, {type:'video/mp4'}); have = sl.have; }
+    }
+  }catch(e0){}
+  if(have >= total) return total;
+  let got = have;
+  const pieces = seed ? [seed] : [];
+  const report = () => { if(onProgress) onProgress(Math.min(got, total), total); };
+  report();
+  const single = async (probeMs) => {
+    const headers = got > 0 ? {'Range': 'bytes=' + got + '-'} : {};
+    const res = await fetch(vurl(ep), {cache: 'no-store', headers: headers, signal: signal});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const reader = res.body.getReader();
+    const t0 = performance.now(), start = got;
+    let rate = 0, cut = false;
+    while(true){
+      const {done, value} = await reader.read();
+      if(done) break;
+      pieces.push(value); got += value.length; report();
+      if(probeMs && performance.now() - t0 >= probeMs){
+        rate = (got - start) / ((performance.now() - t0) / 1000);
+        cut = got < total;
+        break;
+      }
+    }
+    if(cut){ try{ await reader.cancel(); }catch(e){} }
+    return {rate: rate, complete: got >= total};
+  };
+  const parallel = async (n) => {
+    const rs = segRanges(got, total, n);
+    const out = new Array(rs.length);
+    await Promise.all(rs.map(async (rg, i) => {
+      const res = await fetch(vurl(ep), {cache:'no-store', headers:{'Range':'bytes=' + rg[0] + '-' + rg[1]}, signal: signal});
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const reader = res.body.getReader(); const ps = [];
+      while(true){
+        const {done, value} = await reader.read();
+        if(done) break;
+        ps.push(value); got += value.length; report();
+      }
+      out[i] = ps;
+    }));
+    for(const ps of out) for(const p of ps) pieces.push(p);
+  };
+  let mode = 'auto';
+  try{ mode = localStorage.getItem('dl_mode') || 'auto'; }catch(e){}
+  if(mode === 'single'){
+    await single(0);
+  }else if(mode === 'multi'){
+    await parallel(PAR_MAX);
+  }else{
+    const r = await single(2000);
+    if(!r.complete){
+      if(r.rate < TARGET_MIN){
+        /* الاتصال الواحد مخنوق: بنرمي اللي نزل في القياس ونكمّل بستة اتصالات */
+        pieces.length = seed ? 1 : 0; got = have; report();
+        try{ localStorage.setItem('dl_mode','multi'); }catch(e){}
+        await parallel(PAR_MAX);
+      }else{
+        try{ localStorage.setItem('dl_mode','single'); }catch(e){}
+        await single(0);
+      }
+    }
+  }
+  /* كتابة واحدة بس في الكاش في آخر التنزيل */
+  const blob = new Blob(pieces, {type: 'video/mp4'});
+  if(blob.size !== total) throw new Error('الحجم مش مطابق (' + blob.size + ' من ' + total + ')');
+  await c.put(new Request(vurl(ep)), new Response(blob, {
+    headers: {'content-type':'video/mp4','content-length':String(blob.size)}
+  }));
+  const sl = await listSlices(c, ep.id);
+  for(let i = 0; i < sl.slices.length; i++){ try{ await c.delete(partKey(ep.id, i)); }catch(e){} }
+  try{
+    const curKey = new URL(vurl(ep), location.href).href;
+    for(const req of await c.keys()){
+      const info = epFromKey(req.url);
+      if(info && !info.imp && info.id === ep.id && req.url !== curKey) await c.delete(req);
+    }
+  }catch(e){}
+  return blob.size;
+}
+async function download(ep, el){
+  const updBtn = el && el.querySelector('.btn-upd');
+  const isUpd = !!(updBtn && !updBtn.hidden);
+  const btn = el ? (isUpd ? updBtn : el.querySelector('.btn-dl')) : null;
+  const lbl = btn ? btn.querySelector('span') : null;
+  const restore = () => { if(!btn) return; btn.disabled = false; btn.classList.remove('busy'); if(lbl) lbl.textContent = isUpd ? 'حدّث' : 'نزّل'; };
+  if(btn){ btn.disabled = true; btn.classList.add('busy'); }
+  if(lbl) lbl.textContent = '0%';
+  activeStart(ep);
+  try{
+    const meter = meterNew();
+    await fetchToCache(ep, (got, total) => {
+      const pct = Math.min(100, Math.round(got / total * 100));
+      const st = meterStep(meter, got, total);
+      activeTick(ep, got, total, st);
+      if(lbl) lbl.textContent = pct + '%';
+    });
+    restore();
+    if(el && el.classList && el.classList.contains('ep')) markSaved(el);
+    toast('اتحفظت. بتشتغل من غير نت.');
+    updateStorage();
+  }catch(err){
+    restore();
+    toast('التنزيل ما كمّلش (' + err.message + '). مفيش حاجة اتحفظت، جرّب تاني.', 5000);
+  }finally{
+    activeEnd(ep);
+  }
+}
+async function play(ep, el){
+  const v = $('#video');
+  $('#player').classList.add('on');
+  try{
+    const c = await vcache();
+    const r = await savedHit(ep);
+    if(r){
+      const blob = await r.blob();
+      const declared = declaredFor(ep, await savedEntry(ep));
+      /* ملف مقطوع: مش بنشغّله. بنقول له ناقصة وبنعرض عليه يكمّلها. */
+      if(declared && blob.size < declared){
+        $('#player').classList.remove('on');
+        toast('الحلقة ناقصة (' + fmtSize(blob.size) + ' من ' + fmtSize(declared) + '). كمّلها الأول.', 5000);
+        if(el && el.classList && el.classList.contains('ep')) askDownload(ep, el);
+        return;
+      }
+      if(v._url) URL.revokeObjectURL(v._url);
+      v._url = URL.createObjectURL(blob);
+      v.src = v._url;
+    } else {
+      v.src = vurl(ep);
+    }
+    v.play().catch(()=>{});
+  }catch(e){ toast('مش قادر أشغّلها: ' + e.message, 4000); }
+}
+/* ===== استيراد حلقة من ملف على الموبايل ===== */
+let impFileObj = null;
+function openImport(){
+  const sel = $('#impEp');
+  sel.innerHTML = '';
+  EPS.forEach(ep => {
+    const raw = ep.title_ar || ep.title_en || '';
+    const clean = raw.replace(/^الحلقة\s*\d+\s*[—-]\s*/, '').trim();
+    const label = (clean && !/^\d+p$/.test(clean)) ? `الحلقة ${ep.num} — ${clean}` : `الحلقة ${ep.num}`;
+    const o = document.createElement('option');
+    o.value = ep.id;
+    o.textContent = label;
+    sel.appendChild(o);
+  });
+  impFileObj = null;
+  $('#impFile').value = '';
+  const p = $('#impPicked');
+  p.textContent = 'ما اخترتش ملف لسه';
+  p.classList.remove('ok');
+  $('#impOk').disabled = true;
+  $('#impProg').classList.remove('on');
+  $('#impBar').style.width = '0%';
+  $('#importSheet').classList.add('on');
+}
+$('#importBtn').addEventListener('click', openImport);
+$('#impCancel').addEventListener('click', ()=>{ $('#importSheet').classList.remove('on'); impFileObj = null; });
+$('#impPick').addEventListener('click', ()=> $('#impFile').click());
+$('#impFile').addEventListener('change', ()=>{
+  const f = $('#impFile').files && $('#impFile').files[0];
+  impFileObj = f || null;
+  const p = $('#impPicked');
+  if(!f){ p.textContent = 'ما اخترتش ملف لسه'; p.classList.remove('ok'); $('#impOk').disabled = true; return; }
+  p.textContent = 'الملف: ' + f.name + ' — ' + fmtSize(f.size);
+  p.classList.add('ok');
+  $('#impOk').disabled = false;
+});
+$('#impOk').addEventListener('click', doImport);
+async function doImport(){
+  if(!impFileObj) return;
+  const file = impFileObj;
+  const id = $('#impEp').value;
+  const epSel = ALLEPS.find(e => e.id === id);
+  const num = epSel ? epSel.num : 0;
+  const ok = $('#impOk'); ok.disabled = true; ok.textContent = 'بيتحفظ';
+  const prog = $('#impProg'); prog.classList.add('on');
+  const bar = $('#impBar'), txt = $('#impTxt'), pct = $('#impPct');
+  const upd = got => {
+    const p = Math.min(100, Math.round(got / file.size * 100));
+    bar.style.width = p + '%'; pct.textContent = p + '%';
+    txt.textContent = fmtSize(got) + ' من ' + fmtSize(file.size);
+  };
+  try{
+    if(navigator.storage && navigator.storage.persist){ try{ await navigator.storage.persist(); }catch(e){} }
+    const chunks = []; let got = 0;
+    if(file.stream){
+      const rd = file.stream().getReader();
+      while(true){ const {done, value} = await rd.read(); if(done) break; chunks.push(value); got += value.length; upd(got); }
+    } else {
+      const buf = await file.arrayBuffer(); chunks.push(new Uint8Array(buf)); got = buf.byteLength; upd(got);
+    }
+    const blob = new Blob(chunks, {type: file.type || 'video/mp4'});
+    const c = await vcache();
+    await c.put(new Request(impKey(id)), new Response(blob, {
+      headers: {'content-type': blob.type, 'content-length': String(blob.size)}
+    }));
+    const secs = await probeDuration(blob);
+    IMPORTS[id] = {size: blob.size, name: file.name, seconds: secs, at: Date.now()};
+    saveImports();
+    prog.classList.remove('on');
+    ok.textContent = 'احفظ الحلقة';
+    $('#importSheet').classList.remove('on');
+    impFileObj = null; $('#impFile').value = '';
+    render();
+    if(secs === null){
+      toast('اتحفظت الحلقة ' + num + '، بس المتصفح ما عرفش يقرا الملف ده، ممكن ما يشغّلهوش. الأفضل MP4.', 7000);
+    } else {
+      toast('اتحفظت الحلقة ' + num + ' من ملفك. بتشتغل من غير نت.');
+    }
+  }catch(err){
+    prog.classList.remove('on');
+    ok.disabled = false; ok.textContent = 'احفظ الحلقة';
+    const msg = /quota|space|storage/i.test((err.name || '') + ' ' + (err.message || ''))
+      ? 'مفيش مساحة كفاية على الموبايل. امسح فيديوهات تانية وجرب تاني.'
+      : 'ما قدرتش أحفظ الملف: ' + err.message;
+    toast(msg, 6000);
+  }
+}
+function probeDuration(blob){
+  return new Promise(res => {
+    const url = URL.createObjectURL(blob);
+    const t = document.createElement('video');
+    let done = false;
+    const fin = v => { if(done) return; done = true; URL.revokeObjectURL(url); res(v); };
+    t.preload = 'metadata'; t.muted = true;
+    t.onloadedmetadata = () => fin(isFinite(t.duration) && t.duration > 0 ? t.duration : null);
+    t.onerror = () => fin(null);
+    setTimeout(() => fin(null), 9000);
+    t.src = url;
+  });
+}
+
+
+/* ===== مزامنة: تصدير كل المحفوظ في ملف واحد، واستيراده على الموبايل ===== */
+const SYNC_MAGIC = 'TMNTSYNC';
+let syncFileObj = null;
+async function syncItems(){
+  const out = [];
+  for(const ep of ALLEPS){
+    const e = await savedEntry(ep);
+    if(!e) continue;
+    const blob = await e.resp.blob();
+    if(e.imp){
+      const meta = IMPORTS[ep.id] || {};
+      out.push({kind:'imp', id:ep.id, num:ep.num, season:ep.seasonNum, file:'',
+                rowSize: meta.size || blob.size, bytes:blob.size,
+                seconds: meta.seconds || 0, name: meta.name || ep.file, blob});
+    } else {
+      out.push({kind:'ep', id:ep.id, num:ep.num, season:ep.seasonNum, file:ep.file, rowSize:ep.size,
+                bytes:blob.size, seconds:ep.seconds, name:ep.file, blob});
+    }
+  }
+  const c = await vcache();
+  for(const id of Object.keys(IMPORTS)){
+    const r = await c.match(impKey(id));
+    if(!r) continue;
+    if(out.some(o => o.id === id)) continue;   // الحلقة نفسها متسجلة خلاص
+    const blob = await r.blob();
+    const ep = ALLEPS.find(e => e.id === id);
+    out.push({kind:'imp', id, num:ep ? ep.num : 0, season:ep ? ep.seasonNum : 0, file:'',
+              rowSize:IMPORTS[id].size, bytes:blob.size,
+              seconds:IMPORTS[id].seconds || 0, name:IMPORTS[id].name || '', blob});
+  }
+  return out;
+}
+async function openSync(){
+  $('#syncSheet').classList.add('on');
+  syncFileObj = null;
+  $('#impSyncFile').value = '';
+  $('#syncPicked').textContent = 'ما اخترتش ملف لسه';
+  $('#syncPicked').classList.remove('ok');
+  $('#syncProg').classList.remove('on');
+  $('#syncBar').style.width = '0%';
+  try{
+    const items = await syncItems();
+    const total = items.reduce((a,b)=>a+b.bytes, 0);
+    $('#expInfo').textContent = items.length
+      ? 'المحفوظ عندك دلوقتي: ' + items.length + ' حلقة · ' + fmtSize(total)
+      : 'مفيش حلقات محفوظة على الجهاز ده لسه.';
+  }catch(e){ $('#expInfo').textContent = '—'; }
+}
+$('#syncBtn').addEventListener('click', openSync);
+$('#syncClose').addEventListener('click', ()=> $('#syncSheet').classList.remove('on'));
+$('#expBtn').addEventListener('click', doExport);
+async function buildSyncBlob(){
+  const items = await syncItems();
+  if(!items.length) return null;
+  const total = items.reduce((a,b)=>a+b.bytes, 0);
+  const parts = []; let off = 0; const man = [];
+  for(const it of items){
+    parts.push(it.blob);
+    man.push({kind:it.kind, id:it.id, num:it.num, season:it.season, file:it.file, rowSize:it.rowSize,
+              bytes:it.bytes, offset:off, seconds:it.seconds, name:it.name});
+    off += it.bytes;
+    if(window.__syncProgress) window.__syncProgress(off, total, items.length);
+  }
+  const mjson = JSON.stringify({v:1, at:new Date().toISOString(), total:off, items:man});
+  const mbytes = new TextEncoder().encode(mjson);
+  const lenBuf = new Uint8Array(4); new DataView(lenBuf.buffer).setUint32(0, mbytes.length, true);
+  const blob = new Blob([...parts, mbytes, lenBuf, new TextEncoder().encode(SYNC_MAGIC)],
+                        {type:'application/octet-stream'});
+  return {blob, count: items.length, total};
+}
+async function doExport(){
+  const btn = $('#expBtn'); btn.disabled = true;
+  const prog = $('#syncProg'); prog.classList.add('on');
+  const bar = $('#syncBar'), txt = $('#syncTxt'), pct = $('#syncPct');
+  try{
+    window.__syncProgress = (off, total) => {
+      const p = total ? Math.round(off/total*100) : 0;
+      bar.style.width = p + '%'; pct.textContent = p + '%';
+      txt.textContent = fmtSize(off) + ' من ' + fmtSize(total);
+    };
+    const res = await buildSyncBlob();
+    if(!res){ toast('مفيش حلقات محفوظة تصدّرها.', 4000); return; }
+    const blob = res.blob;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'mosalsalat-sync-' + new Date().toISOString().slice(0,10) + '.mslsync';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 60000);
+    prog.classList.remove('on');
+    toast('جاهز: ' + res.count + ' حلقة في ملف واحد (' + fmtSize(blob.size) + ').', 6000);
+  }catch(e){
+    prog.classList.remove('on');
+    toast('التصدير وقف: ' + e.message, 6000);
+  }finally{ btn.disabled = false; window.__syncProgress = null; }
+}
+
+
+
+/* ===== قياس السرعة والوقت الباقي من البايتات الفعلية ===== */
+function fmtSpeed(bps){
+  if(!bps || !isFinite(bps) || bps <= 0) return '—';
+  const mib = bps / 1048576;
+  if(mib < 0.05) return '\u2066<0.1\u2069 ميجا/ث';
+  return '\u2066' + mib.toFixed(1) + '\u2069 ميجا/ث';
+}
+function fmtEta(sec){
+  if(!isFinite(sec) || sec < 0) return '—';
+  sec = Math.round(sec);
+  const m = Math.floor(sec / 60), s = sec % 60;
+  if(!m) return s + ' ث';
+  return m + ' د' + (s ? ' ' + s + ' ث' : '');
+}
+/* السرعة = متوسط متحرك على آخر ~5 ثواني، مش قراءة لحظية. لما مفيش بايتات بتنزل
+   الرقم بيقف بدل ما ينزل بالتدريج لرقم وهمي زي 0.1. */
+const SPEED_WINDOW = 5000;
+function meterNew(){ return {samples: [], t0: 0}; }
+function meterStep(m, got, total){
+  const now = performance.now();
+  if(!m.t0) m.t0 = now;
+  m.samples.push({t: now, b: got});
+  while(m.samples.length > 2 && now - m.samples[1].t > SPEED_WINDOW) m.samples.shift();
+  const first = m.samples[0], last = m.samples[m.samples.length - 1];
+  const span = (last.t - first.t) / 1000;
+  const speed = span >= 0.25 ? Math.max(0, (last.b - first.b) / span) : 0;
+  const elapsed = (now - m.t0) / 1000;
+  return {speed: speed, etaEp: speed > 0 ? (total - got) / speed : Infinity, avg: elapsed > 0 ? got / elapsed : 0};
+}
+
+/* ===== لوحة «بينزّل دلوقتي» في تاب المحمّل ===== */
+const ACTIVE = new Map();
+let actT = 0;
+function renderActive(force){
+  const now = performance.now();
+  if(!force && now - actT < 220) return;
+  actT = now;
+  const box = $('#actList');
+  if(!box) return;
+  if(!ACTIVE.size){
+    box.innerHTML = '<div class="emptycard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 18.5h15"/></svg><br>مفيش حاجة بتتحمّل دلوقتي.<br>أي حلقة تنزّلها من المكتبة هتظهر هنا بالسرعة والوقت الباقي.</div>';
+    return;
+  }
+  let html = '';
+  ACTIVE.forEach(a => {
+    const pct = a.total ? Math.min(100, Math.round(a.got / a.total * 100)) : 0;
+    /* «واقف» لو مفيش بايتات من 1.5 ثانية، أو المعدل أقل من 0.05 ميجا/ث (رقم مابيبانش) */
+    const idle = (now - (a.lastTick || 0) > 1500) || !(a.speed >= 51200);
+    const right = idle ? 'واقف مؤقتًا'
+      : [fmtSpeed(a.speed), (a.eta && isFinite(a.eta)) ? 'فاضل ' + fmtEta(a.eta) : ''].filter(Boolean).join(' · ');
+    html += '<div class="actitem"><div class="atop"><span>' + epLabel(a.num, a.title) + '</span><span>' + pct + '%</span></div>'
+         +  '<div class="bar"><i style="width:' + pct + '%"></i></div>'
+         +  '<div class="ameta"><span>' + fmtSize(a.got) + ' من ' + fmtSize(a.total) + '</span><span>'
+         +  right + '</span></div></div>';
+  });
+  box.innerHTML = html;
+}
+function epLabel(num, title){
+  const t = String(title || '').trim();
+  return /^الحلقة\s/.test(t) ? t : ('الحلقة ' + num + (t ? ' · ' + t : ''));
+}
+function activeStart(ep){
+  ACTIVE.set(ep.id, {num: ep.num, title: (ep.title_ar || ep.title_en || ''), got: 0, total: ep.size, speed: 0, eta: 0, lastTick: performance.now()});
+  renderActive(true);
+}
+function activeTick(ep, got, total, st){
+  const a = ACTIVE.get(ep.id);
+  if(a){ a.got = got; a.total = total || a.total; a.speed = st ? st.speed : 0; a.eta = st ? st.etaEp : 0; a.lastTick = performance.now(); }
+  renderActive();
+}
+function activeEnd(ep){ ACTIVE.delete(ep.id); renderActive(true); }
+/* لو النت وقف أو الصفحة اتجمّدت، البانل بيعيد الرسم كل ثانية عشان يقول «واقف مؤقتًا» بدل رقم قديم */
+setInterval(()=>{ if(ACTIVE.size) renderActive(true); }, 1000);
+/* حذف نسخة ناقصة: مش حلقة محفوظة، دي بقايا تنزيل اتقطع */
+async function dropPartial(ep){
+  try{
+    const c = await vcache();
+    await c.delete(new Request(vurl(ep)));
+    const total = Number(ep.size) || 0;
+    const n = Math.max(1, Math.ceil(total / PART_SIZE));
+    for(let i = 0; i < n; i++){ try{ await c.delete(partKey(ep.id, i)); }catch(e){} }
+    await updateStorage();
+    renderHome();
+    toast('اتمسحت النسخة الناقصة من الحلقة ' + ep.num + '.', 4000);
+  }catch(e){ toast('ما قدرتش أمسح: ' + e.message, 4000); }
+}
+async function renderSaved(rowsIn){
+  const box = $('#savedList');
+  if(!box) return;
+  const rows = rowsIn || await savedRows();
+  if(!rows.length){ box.innerHTML = '<div class="actempty">مفيش حلقات محفوظة لسه.</div>'; return; }
+  box.innerHTML = '';
+  rows.forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'srow';
+    el.innerHTML = '<span class="snum">' + r.ep.num + '</span>'
+      + '<span class="stitle">' + (r.ep.title_ar || r.ep.title_en || '') + '</span>'
+      + '<span class="ssize' + (r.partial ? ' part' : '') + '">' + fmtSize(r.sz) + (r.partial ? ' · ناقصة' : '') + '</span>'
+      + '<button class="splay" title="شغّل">' + I_PLAY + '</button>'
+      + (r.partial ? '<button class="sdel" title="امسح النسخة الناقصة">امسح</button>' : '');
+    el.querySelector('.splay').addEventListener('click', ()=>{
+      if(r.partial){ askDownload(r.ep, null); return; }
+      play(r.ep, el);
+    });
+    const db = el.querySelector('.sdel');
+    if(db) db.addEventListener('click', () => {
+      pending = {ep: r.ep, el: el, kind: 'drop'};
+      $('#cfTitle').textContent = 'امسح النسخة الناقصة من الحلقة ' + r.ep.num + '؟';
+      $('#cfBody').innerHTML = 'الحلقة ناقصة (' + fmtSize(r.sz) + ' من ' + fmtSize(r.declared) + '). المسح بيشيلها من الجهاز، وبعدها تقدر تنزّلها من الأول.';
+      $('#cfOk').textContent = 'امسح';
+      $('#confirmSheet').classList.add('on');
+    });
+    box.appendChild(el);
+  });
+}
+
+/* ===== تابات ===== */
+function showView(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === id));
+  if(id === 'viewDl') renderSaved();
+  if(id === 'viewSet') refreshDiag();
+  if(id === 'viewLib' && !$('#libHome').hidden) renderHome();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', ()=> showView(t.dataset.view)));
+/* تحديث حقيقي: بنسأل السيرفر عن سيرفس وركر جديد، بنخلّي اللي مستني يشتغل،
+   وبنعمل ريلود بعد ما الصفحة تتحوّل للسيرفس وركر الجديد. لو ما حصلش،
+   بنعمل تنقّل جديد بباراميتر عشان نكسر أي نسخة قديمة عالقة. */
+async function forceUpdate(show){
+  const say = t => { if(show){ const el = $('#updInfo'); if(el) el.textContent = t; } };
+  say('بيتأكد من التحديث…');
+  let reg = null;
+  try{ reg = await navigator.serviceWorker.getRegistration(); }catch(e){}
+  if(!reg){ location.replace(location.pathname + '?u=' + Date.now()); return; }
+  try{ await reg.update(); }catch(e){}
+  const w = reg.waiting || reg.installing;
+  if(w && w.state !== 'activated'){ try{ w.postMessage({type:'SKIP_WAITING'}); }catch(e){} }
+  let moved = false;
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ moved = true; });
+  await new Promise(r => setTimeout(r, 1200));
+  if(moved || !reg.waiting){ say('تمام، هيفتح أحدث نسخة دلوقتي.'); location.replace(location.pathname + '?u=' + Date.now()); return; }
+  say('النسخة الجديدة مستنية. هعمل إعادة تحميل كاملة.');
+  location.replace(location.pathname + '?u=' + Date.now());
+}
+$('#updBtn').addEventListener('click', ()=> forceUpdate(true));
+/* عند كل فتح: لو فيه نسخة جديدة مستنية، بنشغّلها ونعمل ريلود مرة واحدة بس */
+(async ()=>{
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    const reg = await navigator.serviceWorker.getRegistration();
+    if(!reg) return;
+    reg.update().catch(()=>{});
+    const w = reg.waiting;
+    if(w){
+      const key = 'reloadedFor';
+      const sig = (w.scriptURL || '') + ':' + Date.now().toString().slice(0, -4);
+      if(sessionStorage.getItem(key) === sig) return;
+      sessionStorage.setItem(key, sig);
+      w.postMessage({type:'SKIP_WAITING'});
+      navigator.serviceWorker.addEventListener('controllerchange', ()=> location.reload());
+      setTimeout(()=>{ if(navigator.serviceWorker.controller === w) location.reload(); }, 1500);
+    }
+  }catch(e){}
+})();
+
+/* ===== تحميل الكل: قايمة اختيار وتحميل ورا بعضه ===== */
+let qItems = [], qRunning = false, qStopped = false, qAbort = null, qAvgSpeed = 0, queueInterrupted = false;
+function qChip(it, text, cls){
+  it.chip.textContent = text;
+  it.chip.className = 'chip ' + (cls || '');
+}
+function qSum(){
+  const sel = qItems.filter(i => i.cb.checked && !i.saved);
+  const total = sel.reduce((a,b) => a + b.ep.size, 0);
+  $('#qsum').textContent = sel.length ? (sel.length + ' حلقات · ' + fmtSize(total)) : 'ما اخترتش حاجة';
+  $('#qStart').disabled = !sel.length || qRunning;
+}
+async function openDlSheet(){
+  const sr0 = LIB.series[curS], se0 = sr0 && sr0.seasons[curSea];
+  $('#dlTitle').textContent = 'تحميل حلقات ' + seasonTitle(se0);
+  const list = $('#qlist'); list.innerHTML = '';
+  qItems = [];
+  $('#qProg').classList.remove('on');
+  $('#qBar').style.width = '0%';
+  for(const ep of EPS){
+    const row = document.createElement('label');
+    row.className = 'qrow';
+    row.innerHTML = '<input type="checkbox" data-file="' + ep.file + '">' +
+      '<span class="qnum">' + ep.num + '</span>' +
+      '<span class="qtitle">' + (ep.title_ar || ep.title_en) + '</span>' +
+      '<span class="qsize">' + fmtSize(ep.size) + '</span>' +
+      '<span class="chip wait">بانتظار</span>';
+    list.appendChild(row);
+    const cb = row.querySelector('input');
+    const chip = row.querySelector('.chip');
+    const it = {ep, cb, chip, saved:false};
+    cb.addEventListener('change', ()=>{ if(!it.saved) qChip(it, cb.checked ? 'بانتظار' : '', cb.checked ? 'wait' : ''); qSum(); });
+    qItems.push(it);
+  }
+  $('#dlSheet').classList.add('on');
+  qSum();
+  for(const it of qItems){
+    const e = await savedEntry(it.ep);
+    if(e){
+      it.saved = true; it.cb.checked = false; it.cb.disabled = true;
+      if(e.current) qChip(it, 'محفوظة', 'ok'); else qChip(it, 'نسخة قديمة', 'old');
+    }
+  }
+  qSum();
+}
+$('#dlAllBtn').addEventListener('click', openDlSheet);
+$('#qClose').addEventListener('click', ()=> $('#dlSheet').classList.remove('on'));
+$('#selAll').addEventListener('click', ()=>{
+  qItems.forEach(it => { if(!it.saved){ it.cb.checked = true; qChip(it, 'بانتظار', 'wait'); } });
+  qSum();
+});
+$('#selNone').addEventListener('click', ()=>{
+  qItems.forEach(it => { if(!it.saved){ it.cb.checked = false; qChip(it, '', ''); } });
+  qSum();
+});
+$('#rApply').addEventListener('click', ()=>{
+  let a = parseInt($('#rFrom').value, 10), b = parseInt($('#rTo').value, 10);
+  if(isNaN(a) || isNaN(b)){ toast('اكتب رقم البداية والنهاية.', 4000); return; }
+  if(a > b){ const t = a; a = b; b = t; }
+  let n = 0;
+  qItems.forEach(it => {
+    const inRange = it.ep.num >= a && it.ep.num <= b;
+    if(it.saved) return;
+    it.cb.checked = inRange;
+    qChip(it, inRange ? 'بانتظار' : '', inRange ? 'wait' : '');
+    if(inRange) n++;
+  });
+  qSum();
+  if(!n) toast('مفيش حلقات في المدى ده.', 4000);
+});
+$('#qStop').addEventListener('click', ()=>{
+  qStopped = true;
+  if(qAbort){ try{ qAbort.abort(); }catch(e){} }
+});
+$('#qStart').addEventListener('click', startQueue);
+/* تحميل الكل عن طريق مدير التنزيلات: رابط نفس الأصل لكل حلقة، وبينهم وقفة
+   عشان كروم ما يبلعش التنزيلات المتتالية. أول مرة بيسأل «السماح بتنزيل أكتر من ملف». */
+async function handoffQueue(){
+  const sel = qItems.filter(i => i.cb.checked && !i.saved);
+  if(!sel.length){ toast('اختار حلقات الأول.', 4000); return; }
+  $('#dlSheet').classList.remove('on');
+  showView('viewDl');
+  toast('بنسلّم ' + sel.length + ' حلقة للتنزيلات. لو كروم سأل «السماح بتنزيل أكتر من ملف»، اختار السماح.', 9000);
+  let n = 0;
+  for(const it of sel){
+    const rowEl = document.querySelector('.ep[data-id="' + it.ep.id + '"]');
+    handToDownloader(it.ep, rowEl);
+    qChip(it, 'في التنزيلات', 'ok');
+    n++;
+    await new Promise(r => setTimeout(r, 900));
+  }
+  toast('اتسلّمت ' + n + ' حلقة للتنزيلات. بتكمّل بره التطبيق.', 7000);
+}
+async function startQueue(){
+  const sel = qItems.filter(i => i.cb.checked && !i.saved);
+  if(!sel.length){ toast('اختار حلقات الأول.', 4000); return; }
+  qRunning = true; qStopped = false; qAvgSpeed = 0;
+  $('#dlSheet').classList.remove('on');
+  showView('viewDl');
+  $('#qStart').hidden = true; $('#qStop').hidden = false;
+  $('#qProg').classList.toggle('on', sel.length > 1);
+  const totalBytes = sel.reduce((a,b) => a + b.ep.size, 0);
+  $('#qBar').style.width = '0%'; $('#qPct').textContent = '0%';
+  $('#qTxt').textContent = 'الطابور · 0 من ' + fmtSize(totalBytes);
+  let doneCount = 0, gotBytes = 0, failed = null;
+  if(navigator.storage && navigator.storage.persist){ try{ await navigator.storage.persist(); }catch(e){} }
+  for(const it of sel){
+    if(qStopped) break;
+    qChip(it, 'بينزل', 'run');
+    activeStart(it.ep);
+    try{
+      qAbort = new AbortController();
+      const meter = meterNew();
+      await fetchToCache(it.ep, (got, total) => {
+        const p = Math.min(100, Math.round((gotBytes + got) / totalBytes * 100));
+        const st = meterStep(meter, got, total);
+        activeTick(it.ep, got, total, st);
+        $('#qBar').style.width = p + '%'; $('#qPct').textContent = p + '%';
+        const queueLeft = totalBytes - gotBytes - got;
+        $('#qTxt').textContent = 'الطابور · ' + fmtSize(gotBytes + got) + ' من ' + fmtSize(totalBytes)
+          + ' · فاضل ' + fmtEta(st.speed > 0 ? queueLeft / st.speed : Infinity);
+        qAvgSpeed = st.avg;
+      }, qAbort.signal);
+      gotBytes += it.ep.size;
+      doneCount++;
+      it.saved = true; it.cb.checked = false; it.cb.disabled = true;
+      qChip(it, 'محفوظة', 'ok');
+      activeEnd(it.ep);
+      const rowEl = document.querySelector('.ep[data-id="' + it.ep.id + '"]');
+      if(rowEl) markSaved(rowEl);
+      await updateStorage();
+    }catch(err){
+      const msg = ((err && err.name) || '') + ' ' + ((err && err.message) || '');
+      const quota = /quota|space|storage|exceed/i.test(msg);
+      const aborted = qStopped || (err && err.name === 'AbortError');
+      qChip(it, aborted ? 'متوقف' : 'فشل', aborted ? 'wait' : 'bad');
+      if(!quota && !qStopped) queueInterrupted = true;
+      failed = {quota, aborted, err};
+      break;
+    }finally{ qAbort = null; activeEnd(it.ep); }
+  }
+  qRunning = false;
+  $('#qStart').hidden = false; $('#qStop').hidden = true;
+  const left = sel.length - doneCount;
+  if(qStopped || (failed && failed.aborted)){
+    toast('وقفت. اتحفظ ' + doneCount + ' حلقة، وفاضل ' + left + '.', 7000);
+    $('#qTxt').textContent = 'وقفت · اتحفظ ' + doneCount + ' · فاضل ' + left;
+  } else if(failed){
+    toast(failed.quota ? 'المساحة على الموبايل خلصت. اتحفظ ' + doneCount + ' حلقة، وفاضل ' + left + '. فضّي مساحة وجرب تاني.'
+                       : 'التنزيل وقف: ' + (failed.err && failed.err.message), 9000);
+    $('#qTxt').textContent = 'وقف · اتحفظ ' + doneCount + ' · فاضل ' + left;
+  } else {
+    toast('خلص: ' + doneCount + ' حلقة اتحفظت · متوسط السرعة ' + fmtSpeed(qAvgSpeed) + '.', 7000);
+    $('#qBar').style.width = '100%'; $('#qPct').textContent = '100%';
+    $('#qTxt').textContent = 'خلص · ' + doneCount + ' حلقة · متوسط ' + fmtSpeed(qAvgSpeed);
+  }
+  qSum();
+}
+
+/* رجع للتطبيق بعد ما أندرويد جمّده؟ نكمّل من اللي وقف عنده */
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden || qRunning || !queueInterrupted) return;
+  queueInterrupted = false;
+  toast('بنكمّل التحميل من اللي وقف عنده…', 4000);
+  startQueue();
+});
+$('#expMp4Btn').addEventListener('click', doExportMp4);
+async function doExportMp4(){
+  const btn = $('#expMp4Btn'); btn.disabled = true;
+  const prog = $('#syncProg'); const bar = $('#syncBar'), txt = $('#syncTxt'), pct = $('#syncPct');
+  try{
+    const items = await syncItems();
+    if(!items.length){ toast('مفيش حلقات محفوظة على الجهاز ده.', 4000); return; }
+    const total = items.reduce((a,b)=>a+b.bytes, 0);
+    prog.classList.add('on');
+    toast('بيتصدّر ' + items.length + ' ملف (' + fmtSize(total) + '). لو المتصفح سأل عن تنزيل أكتر من ملف، اختار «السماح».', 8000);
+    let done = 0;
+    for(const it of items){
+      const name = 'الموسم-' + (it.season || 1) + '-الحلقة-' + String(it.num).padStart(2, '0') + '.mp4';
+      const url = URL.createObjectURL(it.blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url), 120000);
+      done++;
+      const p = Math.round(done / items.length * 100);
+      bar.style.width = p + '%'; pct.textContent = p + '%';
+      txt.textContent = 'اتصدّر ' + done + ' من ' + items.length;
+      await new Promise(r=>setTimeout(r, 700));
+    }
+    prog.classList.remove('on');
+    $('#expMp4Info').textContent = 'اتصدّر ' + items.length + ' ملف mp4 (' + fmtSize(total) + '). كل ملف باسم الحلقة بتاعته.';
+    toast('خلص: ' + items.length + ' ملف mp4.', 6000);
+  }catch(e){
+    prog.classList.remove('on');
+    toast('التصدير وقف: ' + e.message, 6000);
+  }finally{ btn.disabled = false; }
+}
+
+$('#impSyncPick').addEventListener('click', ()=> $('#impSyncFile').click());
+$('#impSyncFile').addEventListener('change', ()=>{
+  const f = $('#impSyncFile').files && $('#impSyncFile').files[0];
+  syncFileObj = f || null;
+  const p = $('#syncPicked');
+  if(!f){ p.textContent = 'ما اخترتش ملف لسه'; p.classList.remove('ok'); return; }
+  p.textContent = 'الملف: ' + f.name + ' — ' + fmtSize(f.size);
+  p.classList.add('ok');
+  doImportSync();
+});
+async function doImportSync(){
+  const file = syncFileObj;
+  if(!file) return;
+  const prog = $('#syncProg'); prog.classList.add('on');
+  const bar = $('#syncBar'), txt = $('#syncTxt'), pct = $('#syncPct');
+  const setp = (done,total,label)=>{ const p = total?Math.min(100,Math.round(done/total*100)):0;
+    bar.style.width = p+'%'; pct.textContent = p+'%'; txt.textContent = label; };
+  try{
+    const tailLen = 4 + SYNC_MAGIC.length;
+    if(file.size < tailLen + 20) throw new Error('الملف صغير أوي، شكله مش ملف مزامنة.');
+    const tail = new Uint8Array(await file.slice(file.size - tailLen).arrayBuffer());
+    if(new TextDecoder().decode(tail.slice(4)) !== SYNC_MAGIC)
+      throw new Error('الملف ده مش ملف مزامنة من التطبيق.');
+    const mLen = new DataView(tail.buffer).getUint32(0, true);
+    const mStart = file.size - tailLen - mLen;
+    if(mStart < 0) throw new Error('ملف المزامنة ناقص.');
+    const man = JSON.parse(await file.slice(mStart, mStart + mLen).text());
+    if(!man.items || !man.items.length) throw new Error('ملف المزامنة فاضي.');
+    const c = await vcache();
+    const total = man.total || man.items.reduce((a,b)=>a+b.bytes,0);
+    let done = 0, imported = 0, already = 0, stale = 0, missing = 0;
+    if(navigator.storage && navigator.storage.persist){ try{ await navigator.storage.persist(); }catch(e){} }
+    for(const it of man.items){
+      const blob = file.slice(it.offset, it.offset + it.bytes);
+      const legacyId = () => {
+        const e = ALLEPS.find(x => x.num === Number(it.num) && x.seasonNum === 1);
+        return e ? e.id : null;
+      };
+      if(it.kind === 'imp'){
+        const id = it.id || legacyId();
+        if(!id){ missing++; done += it.bytes; continue; }
+        const key = impKey(id);
+        if(!(await c.match(key))){
+          await c.put(new Request(key), new Response(blob, {headers:{'content-type':'video/mp4','content-length':String(it.bytes)}}));
+          IMPORTS[id] = {size: it.bytes, name: it.name || '', seconds: it.seconds || null, at: Date.now()};
+          saveImports(); imported++;
+        } else already++;
+      } else {
+        const ep = ALLEPS.find(e => e.id === it.id) || ALLEPS.find(e => e.file === it.file);
+        if(!ep){ missing++; }
+        else if(Number(ep.size) !== Number(it.rowSize)){
+          const oldKey = (ep.base || '') + ep.file + '?v=' + it.bytes;
+          if(await c.match(oldKey)) { already++; }
+          else {
+            await c.put(new Request(oldKey), new Response(blob, {headers:{'content-type':'video/mp4','content-length':String(it.bytes)}}));
+            imported++; stale++;
+          }
+        }
+        else if(await isSaved(ep)){ already++; }
+        else {
+          await c.put(new Request(vurl(ep)), new Response(blob, {headers:{'content-type':'video/mp4','content-length':String(it.bytes)}}));
+          imported++;
+        }
+      }
+      done += it.bytes;
+      setp(done, total, 'خلص ' + imported + ' من ' + man.items.length);
+    }
+    await updateStorage();
+    render();
+    prog.classList.remove('on');
+    let msg = imported ? 'تمت المزامنة: ' + imported + ' حلقة بقت محفوظة.' : 'مفيش حلقات جديدة اتضافت.';
+    if(already) msg += ' ' + already + ' كانت محفوظة خلاص.';
+    if(stale) msg += ' ' + stale + ' منها نسخة قديمة، هتلاقي زرار «حدّث» عليها.';
+    if(missing) msg += ' ' + missing + ' مش موجودة في القائمة.';
+    toast(msg, 9000);
+    $('#syncPicked').textContent = msg;
+  }catch(e){
+    prog.classList.remove('on');
+    toast('المزامنة وقفت: ' + e.message, 7000);
+  }
+}
+
+$('#pClose').addEventListener('click', ()=>{
+  const v = $('#video'); v.pause(); v.removeAttribute('src'); v.load();
+  $('#player').classList.remove('on');
+});
+
+function reindex(){
+  ALLEPS = [];
+  LIB.series.forEach(sr => (sr.seasons || []).forEach(se => (se.episodes || []).forEach(ep => {
+    ep.seriesId = sr.id; ep.seasonId = se.id; ep.seasonNum = se.num;
+    ALLEPS.push(ep);
+  })));
+  const sr = LIB.series[curS], se = sr && sr.seasons[curSea];
+  EPS = (se && se.episodes) ? se.episodes : [];
+}
+function wrapFlat(rows){
+  return {series:[{id:'series-1', title_ar:'مسلسلات وأفلام', title_en:'Library',
+    seasons:[{id:'s1', num:1, title_ar:'الموسم الأول', title_en:'Season 1', episodes: rows || []}]}]};
+}
+let LIB_SRC = {url: '—', from: '—'};
+async function loadLib(){
+  LIB_SRC = {url: new URL('./library.json', location.href).href, from: 'الشبكة'};
+  try{
+    const r = await fetch('./library.json', {cache:'no-cache'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    LIB = await r.json();
+  }catch(e){
+    LIB_SRC.from = 'الشبكة فشلت: ' + e.message;
+    LIB = null;
+    try{
+      const r2 = await fetch('./episodes.json', {cache:'no-cache'});
+      LIB = wrapFlat(await r2.json());
+      LIB_SRC = {url: new URL('./episodes.json', location.href).href, from: 'الشبكة (episodes.json)'};
+    }catch(e2){
+      for(const k of await caches.keys()){
+        try{
+          const c = await caches.open(k);
+          const hit = await c.match('./library.json');
+          if(hit){ LIB = await hit.json(); LIB_SRC = {url: new URL('./library.json', location.href).href, from: 'كاش السيرفس وركر (' + k + ')'}; break; }
+        }catch(e3){}
+      }
+    }
+  }
+  if(!LIB || !LIB.series || !LIB.series.length) LIB = wrapFlat([]);
+  curS = 0; curSea = 0;
+  reindex();
+  fillPickers();
+  fillSettings();
+}
+/* ترحيل ملفات الحلقات المستوردة القديمة: كانت بمفتاح رقم الحلقة، وبقت بالـ id الثابت */
+async function migrateImports(){
+  const legacy = Object.keys(IMPORTS).filter(k => /^\d+$/.test(k));
+  if(!legacy.length) return;
+  const c = await vcache();
+  for(const k of legacy){
+    const num = Number(k);
+    const ep = ALLEPS.find(e => e.num === num && e.seasonNum === 1) || ALLEPS.find(e => e.num === num);
+    if(ep){
+      const oldKey = new URL('./imp/e' + num + '.video', location.href).href;
+      const newKey = impKey(ep.id);
+      if(!(await c.match(newKey))){
+        const r = await c.match(oldKey);
+        if(r){
+          const blob = await r.blob();
+          await c.put(new Request(newKey), new Response(blob, {
+            headers: {'content-type': (r.headers.get('content-type') || 'video/mp4'), 'content-length': String(blob.size)}
+          }));
+        }
+      }
+      if(await c.match(newKey)){ if(!IMPORTS[ep.id]) IMPORTS[ep.id] = IMPORTS[k]; await c.delete(oldKey); }
+    }
+    delete IMPORTS[k];
+  }
+  saveImports();
+}
+/* لو مكان الملفات اتغيّر (هوست جديد)، بننقل الملفات المحفوظة لمفتاح الحلقة الجديد
+   بدل ما تفضل «نسخة قديمة». المطابقة بالـid بتاع الحلقة، مش بالرابط. */
+async function migrateKeys(){
+  try{
+    const c = await vcache();
+    let moved = 0;
+    for(const req of await c.keys()){
+      const info = epFromKey(req.url);
+      if(!info || info.imp) continue;
+      const ep = ALLEPS.find(e => e.id === info.id);
+      if(!ep) continue;
+      const want = new URL(vurl(ep), location.href).href;
+      if(req.url === want) continue;
+      if(await c.match(want)){ continue; }
+      const r = await c.match(req);
+      if(!r) continue;
+      const blob = await r.blob();
+      await c.put(new Request(want), new Response(blob, {
+        headers: {'content-type':'video/mp4','content-length':String(blob.size)}
+      }));
+      await c.delete(req);
+      moved++;
+    }
+    return moved;
+  }catch(e){ return 0; }
+}
+function fillPickers(){
+  const ss = $('#seriesSel'), se = $('#seasonSel');
+  ss.innerHTML = ''; se.innerHTML = '';
+  LIB.series.forEach((sr, i) => {
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = sr.title_ar || sr.title_en || sr.id;
+    ss.appendChild(o);
+  });
+  ss.value = String(curS);
+  ss.hidden = LIB.series.length < 2;
+  const sr = LIB.series[curS];
+  $('#seriesName').hidden = true;
+  $('#seriesName').textContent = sr ? (sr.title_ar || sr.title_en || '') : '';
+  ((sr && sr.seasons) || []).forEach((s, k) => {
+    const o = document.createElement('option');
+    o.value = String(k);
+    o.textContent = seasonTitle(s) + ((s.episodes && s.episodes.length) ? ' · ' + s.episodes.length + ' حلقة' : '');
+    se.appendChild(o);
+  });
+  se.value = String(curSea);
+}
+async function savedIdSet(){
+  const c = await vcache(); const ids = new Set();
+  for(const req of await c.keys()){
+    const info = epFromKey(req.url);
+    if(!info) continue;
+    if(info.imp && !IMPORTS[info.id]) continue;
+    if(await c.match(req)) ids.add(info.id);
+  }
+  return ids;
+}
+function seriesEps(sr){
+  const out = [];
+  ((sr && sr.seasons) || []).forEach(se => (se.episodes || []).forEach(ep => out.push(ep)));
+  return out;
+}
+function seriesTitleOf(sr){ return (sr && (sr.title_ar || sr.title_en || sr.id)) || 'مسلسل'; }
+function monoOf(t){
+  const s = String(t || '').trim();
+  if(s.length > 3 && s.startsWith('ال')) return s.charAt(2);
+  return s.charAt(0);
+}
+async function renderHome(){
+  const box = $('#seriesCards'); if(!box) return;
+  const saved = await savedIdSet();
+  const all = LIB.series.reduce((n, sr) => n + seriesEps(sr).length, 0);
+  const nS = LIB.series.length;
+  $('#libMeta').textContent = (nS === 1 ? 'مسلسل واحد' : nS === 2 ? 'مسلسلين' : nS + ' مسلسلات') + ' · ' + all + ' حلقة';
+  box.innerHTML = '';
+  LIB.series.forEach((sr, i) => {
+    const eps = seriesEps(sr);
+    const have = eps.filter(e => saved.has(e.id));
+    const bytes = have.reduce((t, e) => t + (e.size || 0), 0);
+    const pct = eps.length ? Math.round(have.length / eps.length * 100) : 0;
+    const nse = (sr.seasons || []).length;
+    const h = eps.length ? Math.max.apply(null, eps.map(e => e.h || 0)) : 0;
+    const el = document.createElement('div');
+    el.className = 'tile'; el.setAttribute('role','button'); el.tabIndex = 0;
+    el.title = seriesTitleOf(sr) + ' · ' + (nse === 1 ? 'موسم واحد' : nse + ' مواسم') + ' · ' + eps.length + ' حلقة'
+      + (have.length ? ' · محفوظ ' + have.length : '');
+    el.innerHTML =
+        '<div class="poster' + (i % 2 ? ' alt' : '') + '">'
+      +   (sr.poster
+            ? '<img src="' + sr.poster + '" alt="" loading="lazy" decoding="async">'
+            : '<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 5v14M16 5v14M3 9.5h5M3 14.5h5M16 9.5h5M16 14.5h5"/></svg></div>')
+      +   (have.length ? '<span class="pbadge">✓ ' + have.length + '</span>' : '')
+      +   (have.length ? '<div class="pbar"><i style="width:' + pct + '%"></i></div>' : '')
+      + '</div>'
+      + '<div class="tname">' + seriesTitleOf(sr) + '</div>';
+    const open = () => openSeries(i);
+    el.addEventListener('click', open);
+    el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } });
+    box.appendChild(el);
+  });
+}
+async function openSeries(i){
+  curS = i; curSea = 0;
+  reindex(); fillPickers(); render(); fillSettings();
+  const sr = LIB.series[i];
+  $('#libHome').hidden = true; $('#seriesPage').hidden = false;
+  $('#seriesTitle').textContent = seriesTitleOf(sr);
+  const nse = (sr.seasons || []).length;
+  $('#seriesSub').textContent = (nse > 1 ? nse + ' مواسم · ' : '') + seriesEps(sr).length + ' حلقة';
+  window.scrollTo(0, 0);
+  try{
+    const saved = await savedIdSet();
+    const eps = seriesEps(sr), have = eps.filter(e => saved.has(e.id));
+    const bytes = have.reduce((t, e) => t + (e.size || 0), 0);
+    $('#seriesSub').textContent += have.length ? ' · محفوظ ' + have.length + ' (' + fmtSize(bytes) + ')' : '';
+  }catch(e){}
+}
+function backHome(){
+  $('#seriesPage').hidden = true; $('#libHome').hidden = false;
+  window.scrollTo(0, 0);
+  renderHome();
+}
+$('#backBtn').addEventListener('click', backHome);
+function pickSeason(s, k){
+  curS = s; curSea = k;
+  reindex();
+  fillPickers();
+  render();
+  fillSettings();
+}
+async function refreshDiag(){
+  const box = $('#diagBox'); if(!box) return;
+  try{
+    const rows = await savedRows();
+    const bytes = rows.reduce((a, r) => a + r.sz, 0);
+    const ctl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    const ks = await caches.keys();
+    const lines = [];
+    lines.push('origin: ' + location.origin);
+    lines.push('library: ' + LIB_SRC.url);
+    lines.push('library from: ' + LIB_SRC.from);
+    lines.push('caches: ' + ks.join(', '));
+    lines.push('page build: ' + BUILD);
+    lines.push('sw shell cached: ' + (ks.filter(k => /^tmnt-shell-/.test(k)).join(', ') || 'none'));
+    let regw = null;
+    try{ const rg = await navigator.serviceWorker.getRegistration(); regw = rg ? (rg.waiting ? 'yes' : 'no') : 'no-reg'; }catch(e){ regw = '?'; }
+    lines.push('sw waiting: ' + regw);
+    lines.push('sw control: ' + (ctl ? 'yes' : 'no'));
+    lines.push('series: ' + LIB.series.length);
+    LIB.series.forEach((sr, i) => {
+      const n = (sr.seasons || []).reduce((t, se) => t + ((se.episodes || []).length), 0);
+      lines.push('  ' + (i + 1) + ') ' + (sr.title_ar || sr.title_en || sr.id) + ' — ' + n + ' حلقة');
+    });
+    const nP = rows.filter(r => r.partial).length, nC = rows.length - nP;
+    lines.push('saved: ' + rows.length + ' حلقة · ' + fmtSize(bytes) + ' (' + bytes + ' bytes)'
+      + (rows.length ? ' · كاملة ' + nC + ' · ناقصة ' + nP : ''));
+    rows.forEach(r => {
+      lines.push('  #' + r.ep.num + ' ' + (r.ep.title_ar || '') + ' | ' + r.sz + '/' + r.declared + ' bytes'
+        + (r.imp ? ' imported' : '') + (r.old ? ' old' : '') + (r.partial ? ' PARTIAL' : ''));
+    });
+    lines.push('title: ' + document.title);
+    try{
+      const mf = await (await fetch('./manifest.webmanifest')).json();
+      lines.push('manifest: ' + (mf.name || '') + ' / ' + (mf.short_name || ''));
+    }catch(e){ lines.push('manifest: ?'); }
+    lines.push('ls keys: ' + Object.keys(localStorage).join(', '));
+    const imps = Object.keys(IMPORTS).map(id => id + '=' + (IMPORTS[id].name || '?') + '(' + IMPORTS[id].size + ')');
+    lines.push('imports: ' + (imps.length ? imps.join(' | ') : 'none'));
+    lines.push('ua: ' + navigator.userAgent);
+    box.textContent = lines.join('\n');
+    $('#diagState').textContent = LIB.series.length + ' مسلسل · ' + ALLEPS.length + ' حلقة';
+  }catch(e){ box.textContent = 'خطأ في التشخيص: ' + e.message; }
+}
+function fillSettings(){
+  const a = $('#libInfo'), b = $('#seasonInfo');
+  if(!a || !b) return;
+  const nS = LIB.series.length;
+  const nSe = LIB.series.reduce((t, sr) => t + ((sr.seasons && sr.seasons.length) || 0), 0);
+  a.textContent = nS + ' مسلسل · ' + nSe + ' موسم · ' + ALLEPS.length + ' حلقة';
+  const sr = LIB.series[curS], se = sr && sr.seasons[curSea];
+  b.textContent = (sr ? (sr.title_ar || sr.title_en) : '') + ' — ' + seasonTitle(se);
+}
+$('#seriesSel').addEventListener('change', e => pickSeason(Number(e.target.value), 0));
+$('#seasonSel').addEventListener('change', e => pickSeason(curS, Number(e.target.value)));
+async function boot(){
+  await loadLib();
+  await migrateImports();
+  await migrateKeys();
+  const pruned = await pruneStore();
+  render();
+  renderHome();
+  renderActive(true);
+  if(pruned.removed) toast('اتشال ' + fmtSize(pruned.freed) + ' من ملفات قديمة كانت واخدة مساحة.', 5000);
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+}
+boot();
+</script>
+</body>
+</html>
